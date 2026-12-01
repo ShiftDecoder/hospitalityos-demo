@@ -400,7 +400,7 @@ footer .small{color:#CDB896;padding-top:22px;border-top:1px solid rgba(243,235,2
   .rv,.shut,.shut img,.shut video,.w>span{opacity:1;transform:none!important;clip-path:none;transition:none}
   .phr span,.lb,.lb img,.sheet,.bk .scrim{transition:none}.frame .main img{transition:opacity .01s}
 }
-</style>
+img{background-color:#CDB896}</style>
 </head>
 <body>
 <div id="loader" aria-hidden="true"><p>Forest Lodge</p></div>
@@ -758,7 +758,7 @@ footer .small{color:#CDB896;padding-top:22px;border-top:1px solid rgba(243,235,2
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const saveData = !!(navigator.connection && navigator.connection.saveData);
+const saveData = !!(navigator.connection && (navigator.connection.saveData || /(^|-)2g|3g/.test(navigator.connection.effectiveType || '')));
 const autoplay = !saveData;
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const ugx = n => 'UGX ' + Math.round(n).toLocaleString('en-US');
@@ -774,6 +774,7 @@ const ss = (img, sz) => img.startsWith('data:') ? '' : ' srcset="' + img.replace
 /* media come in as blobs: the host may only allow blob: and data: media sources */
 const blobs = {};
 function blobUrl(src){
+  return Promise.resolve(src);
   if (src.startsWith('data:') || src.startsWith('blob:')) return Promise.resolve(src);
   if (!blobs[src]) blobs[src] = fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => URL.createObjectURL(b)).catch(() => src);
   return blobs[src];
@@ -817,7 +818,7 @@ const ROOMS = [
 
 /* a day here: pinned pages on the home view */
 const EXP = [
-  {when:'Dawn', title:'Wake in the trees', text:'Open the doors to birdsong and morning mist.', img:'media/exp-dawn.jpg', alt:'Sunlight through tall forest trees', film:'media/exp-dawn.mp4'},
+  {when:'Dawn', title:'An early forest walk', text:'Follow the trail while the mist still hangs in the trees.', img:'media/exp-dawn.jpg', alt:'Walking a forest trail in early light', film:'media/exp-dawn.mp4'},
   {when:'Morning', title:'Coffee on your deck', text:'Sun through the branches, and nowhere you need to be.', img:'media/book.jpg', alt:'A timber deck in the treetops with morning sun'},
   {when:'Afternoon', title:'Down by the lake', text:'Walk to the water, read, or simply sit.', img:'media/exp-lake.jpg', alt:'A lone tree standing in a still blue lake'},
   {when:'Night', title:'Lamps on, phones off', text:'Long talks in the timber lounge, then deep sleep.', img:'media/exp-night.jpg', alt:'Lamplit timber lounge at the lodge'}
