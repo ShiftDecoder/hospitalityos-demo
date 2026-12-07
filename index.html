@@ -488,38 +488,10 @@ html{overflow-x:clip}
 .xpctl{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){.xps,.xpp,.xpc img{transition:none}}
-
-/* entry screen */
-.gate{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;text-align:center;color:var(--parch);background:rgba(18,26,20,.5);backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);transition:opacity 1s var(--ease),visibility 1s}
-.gate.out{opacity:0;visibility:hidden}
-.gate.out .gin{transform:translateY(-16px)}
-.gin{transition:transform 1s var(--ease)}
-.gin>*{opacity:0;transform:translateY(14px);animation:gup .9s var(--ease) forwards}
-.gin>*:nth-child(2){animation-delay:.12s}.gin>*:nth-child(3){animation-delay:.3s}.gin>*:nth-child(4){animation-delay:.45s}
-@keyframes gup{to{opacity:1;transform:none}}
-.gk{margin:0 0 16px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--leaf)}
-.gate h2{margin:0;font:300 clamp(46px,7.4vw,104px)/.95 var(--serif);color:var(--parch)}
-.gate h2 .script{display:block;line-height:1.15}
-.gb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:38px}
-.gb .btn{min-width:210px}
-.gb .btn.line{color:var(--parch);border-color:rgba(243,235,221,.7)}
-.gb .btn.line:hover{background:rgba(243,235,221,.12)}
-.gs{margin:18px auto 0;max-width:34ch;font-size:14px;color:#DCD0BE}
-html.gated{overflow:hidden}
-@media(max-width:480px){.gb{flex-direction:column;align-items:stretch;max-width:300px;margin-left:auto;margin-right:auto}.gb .btn{min-width:0}}
-@media(prefers-reduced-motion:reduce){.gin>*{animation:none;opacity:1;transform:none}}
 img{background-color:#CDB896}</style>
 </head>
 <body>
 <div id="loader" aria-hidden="true"><p>Gorilla Rangers Lodge</p></div>
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" hidden>
-  <div class="gin">
-    <p class="gk">Buhoma Gate, Bwindi</p>
-    <h2 id="gateT">Gorilla Rangers <span class="script">Lodge</span></h2>
-    <div class="gb"><button class="btn" type="button" data-in="1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Enter with sound</button><button class="btn line" type="button" data-in="0">Enter quietly</button></div>
-    <p class="gs">Birdsong plays in the background. You can mute it at any time.</p>
-  </div>
-</div>
 <div class="curtain" id="curtain" aria-hidden="true"><p id="curtainTxt">Gorilla Rangers Lodge</p></div>
 <header class="nav" id="nav">
   <a class="brand" href="#/">Gorilla Rangers Lodge</a>
@@ -544,6 +516,7 @@ img{background-color:#CDB896}</style>
     <a class="btn rise" style="--d:1.1s" href="#book">Book your stay</a>
   </div>
   <button class="snd" type="button" id="soundBtn" aria-pressed="false" aria-label="Turn forest sound on"></button>
+  <p class="chap" id="chap" aria-hidden="true"><span id="chapNo">01</span><b id="chapTx">Morning over the Munyaga valley</b></p>
   <span class="cue" aria-hidden="true"></span>
   <audio id="ambient" loop preload="none"></audio>
 </section>
@@ -555,9 +528,9 @@ img{background-color:#CDB896}</style>
       <p class="lead rv" style="--d:.2s;margin:0">Retreats, staff getaways and family celebrations for up to 30 guests. One booking holds every room.</p>
     </div>
     <div class="tiles">
-      <figure class="tile" data-zoom><div class="shut"><img src="media/grp-retreat.jpg" srcset="media/grp-retreat-s.jpg 900w, media/grp-retreat.jpg 1600w" sizes="(max-width:700px) 100vw, 33vw" alt="A team seated in a circle on timber chairs under the trees" loading="lazy"></div><figcaption><h3>Team retreats</h3><p>Meet in the open circle, then sleep with no traffic outside.</p></figcaption></figure>
-      <figure class="tile" data-zoom><div class="shut" style="--d:.15s"><img src="media/groups.jpg" srcset="media/groups-s.jpg 900w, media/groups.jpg 1600w" sizes="(max-width:700px) 100vw, 33vw" alt="A group walking a forest trail together" loading="lazy"></div><figcaption><h3>Staff getaways</h3><p>Forest walks, lawn games and a fire in the evening.</p></figcaption></figure>
-      <figure class="tile" data-zoom><div class="shut" style="--d:.3s"><img src="media/hero.jpg" alt="The lodge above the Munyaga river, forest on the hills behind" loading="lazy"></div><figcaption><h3>Private hire</h3><p>All eleven rooms, only your group.</p></figcaption></figure>
+      <figure class="tile" data-zoom><div class="shut"><img src="media/grp-retreat.jpg" srcset="media/grp-retreat-s.jpg 900w, media/grp-retreat.jpg 1600w" sizes="(max-width:700px) 100vw, 33vw" alt="A team seated in a circle on timber chairs under the trees" loading="lazy"></div><figcaption><h3>Team retreats</h3><p>Meet under the trees, think clearly, sleep well.</p></figcaption></figure>
+      <figure class="tile" data-zoom><div class="shut" style="--d:.15s"><img src="media/groups.jpg" srcset="media/groups-s.jpg 900w, media/groups.jpg 1600w" sizes="(max-width:700px) 100vw, 33vw" alt="A group walking a forest trail together" loading="lazy"></div><figcaption><h3>Staff getaways</h3><p>Walks, games and long evenings together.</p></figcaption></figure>
+      <figure class="tile" data-zoom><div class="shut" style="--d:.3s"><img src="media/grp-private.jpg" srcset="media/grp-private-s.jpg 900w, media/grp-private.jpg 1600w" sizes="(max-width:700px) 100vw, 33vw" alt="A timber cabin on stilts among tall trees" loading="lazy"></div><figcaption><h3>Private hire</h3><p>Take the whole lodge for your people.</p></figcaption></figure>
     </div>
     <div class="act rv"><a class="btn" href="#book" data-path="group">Plan a group stay</a><a class="more" href="#/groups">See everything for groups</a></div>
   </div>
@@ -661,9 +634,9 @@ img{background-color:#CDB896}</style>
   <div class="wrap">
     <h2 data-split>Guest words</h2>
     <div class="quotes">
-      <figure class="rv"><blockquote>We brought thirty staff from Kampala. The road is long, but nobody asked to leave early.</blockquote><figcaption>Daniel, March</figcaption></figure>
-      <figure class="rv" style="--d:.1s"><blockquote>The trackers found the family in under two hours. My porter, Ivan, carried my bag up every hill.</blockquote><figcaption>Amara, August</figcaption></figure>
-      <figure class="rv" style="--d:.2s"><blockquote>Our children talked more about the boot cleaning than the gorillas.</blockquote><figcaption>Ruth, December</figcaption></figure>
+      <figure class="rv"><blockquote>Our team of thirty booked in an afternoon, and came back calmer.</blockquote><figcaption>Daniel, March</figcaption></figure>
+      <figure class="rv" style="--d:.1s"><blockquote>We woke to birds we had never heard before.</blockquote><figcaption>Amara, August</figcaption></figure>
+      <figure class="rv" style="--d:.2s"><blockquote>The quietest week we have had in years.</blockquote><figcaption>Ruth, December</figcaption></figure>
     </div>
   </div>
 </section>
@@ -671,7 +644,7 @@ img{background-color:#CDB896}</style>
 <section class="cta" id="cta">
   <div class="shut"><img class="photo" src="media/exp-sunset.jpg" srcset="media/exp-sunset-s.jpg 900w, media/exp-sunset.jpg 1600w" sizes="100vw" alt="" loading="lazy"></div>
   <div class="wrap">
-    <div><h2 data-split>Check your dates</h2><p class="rv">Your full price shows before you pay. A 10% deposit holds the rooms.</p></div>
+    <div><h2 data-split>Your quiet place is waiting</h2><p class="rv">See your price in seconds. A 10% deposit holds the rooms.</p></div>
     <a class="btn rv" href="#book">Book your stay</a>
   </div>
 </section>
@@ -679,13 +652,13 @@ img{background-color:#CDB896}</style>
 
 <!-- GROUPS -->
 <div class="view" data-view="groups" hidden>
-  <header class="phead"><img src="media/grp-retreat.jpg" alt="A team seated in a circle on timber chairs under the trees"><div class="wrap"><a class="crumb" href="#/">← Home</a><h1>Groups and retreats</h1><p>Teams, families and friends. One booking holds every room.</p></div></header>
+  <header class="phead"><img src="media/grp-retreat.jpg" alt="A team seated in a circle on timber chairs under the trees"><div class="wrap"><a class="crumb" href="#/">← Home</a><h1>Groups and retreats</h1><p>Bring your team, your family or your friends. We look after the rest.</p></div></header>
   <section class="band tight">
     <div class="wrap">
-      <div class="alt"><div class="pic shut" data-zoom><img class="photo" src="media/grp-retreat.jpg" alt="A team seated in a circle on timber chairs" loading="lazy"></div><div><h2 data-split>Team retreats</h2><p class="rv">Get your team out of the office for a few days. Meet in the open circle under the trees or in the timber lounge.</p><ul class="ticks rv"><li>Room for up to 30 guests</li><li>Outdoor meeting circle and an indoor lounge</li><li>Power and Wi-Fi throughout</li><li>Quiet hours after 10 pm</li></ul></div></div>
+      <div class="alt"><div class="pic shut" data-zoom><img class="photo" src="media/grp-retreat.jpg" alt="A team seated in a circle on timber chairs" loading="lazy"></div><div><h2 data-split>Team retreats</h2><p class="rv">Plan, reflect and reconnect away from the office. Meet in the open circle under the trees or in the timber lounge.</p><ul class="ticks rv"><li>Room for up to 30 guests</li><li>Outdoor meeting circle and an indoor lounge</li><li>Power and Wi-Fi throughout</li><li>Quiet hours after 10 pm</li></ul></div></div>
       <div class="alt"><div class="pic shut" data-zoom><img class="photo" src="media/groups.jpg" alt="A group walking a forest trail" loading="lazy"></div><div><h2 data-split>Staff getaways</h2><p class="rv">Thank your team with a weekend of walks, games and long evenings together.</p><ul class="ticks rv"><li>Guided walks on our forest trails</li><li>Lawn games and a fire pit</li><li>Day trips arranged for the whole group</li></ul></div></div>
       <div class="alt"><div class="pic shut" data-zoom><img class="photo" src="media/exp-night.jpg" alt="A lamplit timber lounge" loading="lazy"></div><div><h2 data-split>Family celebrations</h2><p class="rv">Birthdays, anniversaries and reunions, with everyone in rooms side by side.</p><ul class="ticks rv"><li>Family Cottages that sleep four</li><li>The lounge reserved for your evening</li><li>Children under 5 stay free</li></ul></div></div>
-      <div class="alt"><div class="pic shut" data-zoom><img class="photo" src="media/hero.jpg" alt="The lodge above the Munyaga river, forest on the hills behind" loading="lazy"></div><div><h2 data-split>Private hire</h2><p class="rv">Book all eleven rooms and have the whole lodge to yourselves.</p><div class="row rv"><a class="btn" href="#book" data-path="group">Plan a group stay</a></div></div></div>
+      <div class="alt"><div class="pic shut" data-zoom><img class="photo" src="media/grp-private.jpg" alt="A timber cabin on stilts among tall trees" loading="lazy"></div><div><h2 data-split>Private hire</h2><p class="rv">Book all eleven rooms and have the whole lodge to yourselves.</p><div class="row rv"><a class="btn" href="#book" data-path="group">Plan a group stay</a></div></div></div>
     </div>
   </section>
   <section class="band dark tex">
@@ -721,8 +694,8 @@ img{background-color:#CDB896}</style>
     <div class="wrap">
       <h2 data-split>At the lodge</h2>
       <div class="cards">
-        <figure class="rv"><div class="pic" data-zoom><img class="photo" src="media/exp-dawn.jpg" alt="Sunlight through tall forest trees" loading="lazy"></div><h3>Birdsong at dawn</h3><p>Turacos, sunbirds and hornbills in the trees by your room, loudest before 7 am.</p></figure>
-        <figure class="rv" style="--d:.1s"><div class="pic" data-zoom><img class="photo" src="media/book-s.jpg" alt="A table on a timber deck facing a forested hill" loading="lazy"></div><h3>Mornings on the deck</h3><p>Tea or coffee on your own deck while the mist lifts off the hills.</p></figure>
+        <figure class="rv"><div class="pic" data-zoom><img class="photo" src="media/exp-dawn.jpg" alt="Sunlight through tall forest trees" loading="lazy"></div><h3>Birdsong at dawn</h3><p>Over a hundred species live in and around our trees.</p></figure>
+        <figure class="rv" style="--d:.1s"><div class="pic" data-zoom><img class="photo" src="media/book-s.jpg" alt="A table on a timber deck facing a forested hill" loading="lazy"></div><h3>Mornings on the deck</h3><p>Sun through the branches, and nowhere you need to be.</p></figure>
         <figure class="rv" style="--d:.2s"><div class="pic" data-zoom><img class="photo" src="media/stay-cabin-s.jpg" alt="A timber cabin bedroom open to the forest" loading="lazy"></div><h3>Back from the trek</h3><p>A hot shower, a long nap and the forest at your window.</p></figure>
         <figure class="rv"><div class="pic" data-zoom><img class="photo" src="media/why.jpg" alt="A forest stream running through ferns" loading="lazy"></div><h3>The river trail</h3><p>A gentle hour along the Munyaga river and back.</p></figure>
         <figure class="rv" style="--d:.1s"><div class="pic" data-zoom><img class="photo" src="media/exp-night.jpg" alt="A lamplit timber lounge" loading="lazy"></div><h3>Evenings in the lounge</h3><p>Books, board games and long talks by lamplight.</p></figure>
@@ -749,13 +722,13 @@ img{background-color:#CDB896}</style>
   <header class="phead"><img src="media/story.jpg" alt="Tea and banana terraces on the hills"><div class="wrap"><a class="crumb" href="#/">← Home</a><h1>Our story</h1><p>A ranger, a forest we planted, and a place to rest at the park gate.</p></div></header>
   <section class="band">
     <div class="wrap split">
-      <div class="shut" data-zoom style="aspect-ratio:4/5;border-radius:6px;overflow:hidden;max-height:calc(100svh - 150px)"><img class="photo" src="media/hero-phone.jpg" alt="The valley below the lodge, with the river running through it" loading="lazy"></div>
+      <div class="shut" data-zoom style="aspect-ratio:4/5;border-radius:6px;overflow:hidden;max-height:calc(100svh - 150px)"><img class="photo" src="media/grp-private.jpg" alt="The first timber cabin on stilts" loading="lazy"></div>
       <div class="prose">
         <p class="first rv">In 2009 a retired park ranger and his brother, a carpenter, bought a hillside of worn-out tea beside Buhoma Gate.</p>
         <p class="rv">Everyone told them the soil was finished. They planted trees anyway, a few hundred at first, then thousands, with help from the families on the next ridge.</p>
         <p class="rv">By 2015 there was shade. By 2019 the young trees had joined the park forest, and with them came the birds, the monkeys, and some mornings a gorilla family passing along the edge.</p>
         <p class="rv">Friends began to visit just to sit in it. So the carpenter built one cabin on stilts, from valley timber, with glass where the walls would be. Then a second, and a third.</p>
-        <p class="rv">Today Gorilla Rangers Lodge has eleven rooms and a team from the villages around Buhoma. We still plant a tree for every stay, and most of our guides are children of the families who helped plant the first ones.</p>
+        <p class="rv">Today Gorilla Rangers Lodge has eleven rooms and a team from the villages around Buhoma. We still plant a tree for every stay. And we keep the same promise as that first cabin: a calm place to rest.</p>
       </div>
     </div>
   </section>
@@ -933,7 +906,7 @@ function loadFilm(v, src){
 
 /* rooms */
 const ROOMS = [
-  {id:'cabin', name:'Forest Cabin', sleeps:2, rate:450000, img:'media/stay-cabin.jpg', thumb:'media/stay-cabin-s.jpg', inset:'media/stay-bath-s.jpg', more:'media/hero.jpg', alt:'Timber cabin bedroom with glass doors onto the forest', d:'Glass doors open straight onto the trees. Made for two.', long:'Our most booked room. Glass doors fold back onto a private deck that looks straight into the trees.', facts:['Sleeps 2','Double bed','Forest deck','Rain shower'], count:6},
+  {id:'cabin', name:'Forest Cabin', sleeps:2, rate:450000, img:'media/stay-cabin.jpg', thumb:'media/stay-cabin-s.jpg', inset:'media/stay-bath-s.jpg', more:'media/hero.jpg', alt:'Timber cabin bedroom with glass doors onto the forest', d:'Glass doors open straight onto the trees. Made for two.', long:'Our most loved room. Glass doors fold back onto a private deck, so the forest becomes your fourth wall.', facts:['Sleeps 2','Double bed','Forest deck','Rain shower'], count:6},
   {id:'cottage', name:'Family Cottage', sleeps:4, rate:780000, img:'media/stay-cottage.jpg', thumb:'media/stay-cottage-s.jpg', inset:'media/hero-phone.jpg', more:'media/exp-night.jpg', alt:'Two beds under a timber roof, sunlight through the curtains', d:'Two bedrooms under one timber roof, for families and friends.', long:'Two bedrooms and a small lounge under one roof. Good for a family, or four friends who like to talk late.', facts:['Sleeps 4','Two bedrooms','Lounge','Wide deck'], count:3},
   {id:'tree', name:'Treehouse Suite', sleeps:2, rate:620000, img:'media/stay-tree.jpg', thumb:'media/stay-tree-s.jpg', inset:'media/stay-suite-s.jpg', more:'media/book-s.jpg', alt:'A timber treehouse raised among big tropical leaves', d:'Up in the canopy, with a wide window over the forest.', long:'Raised into the canopy, with a wide window and a deck at the height of the birds. Our quietest room.', facts:['Sleeps 2','King bed','Canopy view','Bath with a view'], count:2}
 ];
@@ -965,9 +938,9 @@ const ROOMS = [
 /* a day here: pinned pages on the home view */
 const EXP = [
   {when:'Dawn', title:'An early forest walk', text:'Follow the trail while the mist still hangs in the trees.', img:'media/exp-dawn.jpg', alt:'Walking a forest trail in early light', film:'media/exp-dawn.mp4'},
-  {when:'Morning', title:'Coffee on your deck', text:'Tea or coffee on your own deck while the mist lifts off the hills.', img:'media/book.jpg', alt:'A table on a timber deck facing a forested hill'},
+  {when:'Morning', title:'Coffee on your deck', text:'Sun through the branches, and nowhere you need to be.', img:'media/book.jpg', alt:'A table on a timber deck facing a forested hill'},
   {when:'Afternoon', title:'Back from the trek', text:'A hot shower, a long nap and the forest at your window.', img:'media/stay-cabin.jpg', alt:'A timber cabin bedroom with glass doors onto the forest'},
-  {when:'Night', title:'Lamps on, phones off', text:'Long talks in the timber lounge. Bwindi nights get cold, so there is a hot water bottle in your bed.', img:'media/exp-night.jpg', alt:'Lamplit timber lounge at the lodge'}
+  {when:'Night', title:'Lamps on, phones off', text:'Long talks in the timber lounge, then deep sleep.', img:'media/exp-night.jpg', alt:'Lamplit timber lounge at the lodge'}
 ];
 $('#pages').innerHTML = EXP.map((x, i) => '<article class="page" style="z-index:' + (EXP.length - i) + '">' +
   (x.film ? '<video class="expFilm" muted loop playsinline preload="none" poster="' + x.img + '" aria-label="' + x.alt + '"></video>' : '<img src="' + x.img + '"' + (x.img.includes('night') || x.img.includes('dawn') ? '' : ss(x.img, '100vw')) + ' alt="' + x.alt + '" loading="lazy">') +
@@ -1011,60 +984,28 @@ film.addEventListener('pause', () => { if (filmOn && heroVisible()) film.play().
 playHero();
 const heroVisible = () => view === 'home' && $('#top').getBoundingClientRect().bottom > 0;
 
-/* sound: one icon; the entry screen gives the first tap */
+/* sound: one icon, on and off, remembered */
 {
-  const a = $('#ambient'), b = $('#soundBtn'); let on = false, fadeT, src = null;
+  const a = $('#ambient'), b = $('#soundBtn'); let on = false, fadeT;
   const label = () => { b.innerHTML = on ? ICON.on : ICON.off; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Turn forest sound off' : 'Turn forest sound on'); };
   const fade = (to, then) => { clearInterval(fadeT); fadeT = setInterval(() => { a.volume = clamp(a.volume + (to > a.volume ? .02 : -.05)); if (Math.abs(a.volume - to) < .03) { a.volume = to; clearInterval(fadeT); then && then(); } }, 60); };
-  blobUrl('media/birds.mp3').then(u => { src = u; });
-  const SIL = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
-  /* must run inside a tap: play() is called straight away so the browser allows it */
-  const begin = () => {
-    a.volume = 0;
-    if (src) { if (a.dataset.s !== src) { a.src = src; a.dataset.s = src; } return a.play().then(() => fade(.5)); }
-    a.src = SIL; a.dataset.s = ''; a.play().catch(() => {});
-    return blobUrl('media/birds.mp3').then(u => { src = u; a.src = u; a.dataset.s = u; return a.play(); }).then(() => fade(.5));
-  };
+  let src = null; blobUrl('media/birds.mp3').then(u => { src = u; });
+  const start = () => blobUrl('media/birds.mp3').then(u => { if (a.dataset.s !== u) { a.src = u; a.dataset.s = u; } if (a.paused) a.volume = 0; return a.play(); }).then(() => fade(.5));
   const set = (v, user) => {
     on = v; label(); if (user) store.set('fl-sound', on ? 'on' : 'off');
-    if (on) begin().catch(() => { on = false; label(); });
+    if (on) start().catch(() => { blobUrl('media/birds.mp3').then(u => { a.src = u; return start(); }).catch(() => { on = false; label(); }); });
     else fade(0, () => a.pause());
   };
-  b.addEventListener('click', () => set(!(on && !a.paused), true));
-  window.flSound = v => set(v, true);
-  label();
-  /* back in the same visit (no entry screen): start on the first tap if sound was on */
-  let inside = false; try { inside = sessionStorage.getItem('gr-in') === '1'; } catch (e) {}
-  if (inside && store.get('fl-sound') === 'on') {
+  const playing = () => !a.paused && a.volume > 0;
+  b.addEventListener('click', () => { if (on && !playing()) { start().catch(() => {}); return; } set(!on, true); });
+  if (store.get('fl-sound') !== 'off') {
     on = true; label();
-    const evs = ['pointerdown', 'touchend', 'keydown'];
-    const go = e => { if (e.target && e.target.closest && e.target.closest('#soundBtn')) return; stop(); if (on && a.paused) begin().catch(() => {}); };
+    const evs = ['pointerdown', 'touchend', 'keydown', 'click'];
+    const go = e => { if (e && e.target && e.target.closest && e.target.closest('#soundBtn')) return; if (on && a.paused) start().then(stop).catch(() => {}); };
     const stop = () => evs.forEach(ev => removeEventListener(ev, go, true));
     evs.forEach(ev => addEventListener(ev, go, true));
-  }
-}
-
-/* entry screen: one tap lets the film and the birdsong start together */
-{
-  const G = $('#gate'); let inside = false; try { inside = sessionStorage.getItem('gr-in') === '1'; } catch (e) {}
-  if (G && !inside) {
-    G.hidden = false; const L = $('#loader'); if (L) L.remove();
-    document.documentElement.classList.add('gated');
-    setTimeout(() => G.querySelector('[data-in="1"]').focus({preventScroll:true}), 300);
-    const enter = snd => {
-      try { sessionStorage.setItem('gr-in', '1'); } catch (e) {}
-      window.flSound(snd);
-      try { film.currentTime = 0; } catch (e) {}
-      playHero();
-      G.classList.add('out'); document.documentElement.classList.remove('gated');
-      setTimeout(() => G.remove(), 1000);
-    };
-    G.addEventListener('click', e => { const t = e.target.closest('[data-in]'); if (t) enter(t.dataset.in === '1'); });
-    G.addEventListener('keydown', e => {
-      if (e.key === 'Escape') enter(false);
-      if (e.key === 'Tab') { const bs = [...G.querySelectorAll('button')], i = bs.indexOf(document.activeElement); e.preventDefault(); bs[(i + (e.shiftKey ? bs.length - 1 : 1)) % bs.length].focus(); }
-    });
-  } else if (G) G.remove();
+    start().then(stop).catch(() => {});
+  } else label();
 }
 
 /* gorilla trek day: the photo follows the step you are reading */
@@ -1083,6 +1024,17 @@ const heroVisible = () => view === 'home' && $('#top').getBoundingClientRect().b
     steps.forEach(s => io.observe(s));
     pics.forEach(p => { p.loading = 'eager'; });
   }
+}
+
+/* hero film chapters follow the film */
+{
+  const CH = [[0, 'Morning over the Munyaga valley'], [3.2, 'Your room, with the fire going'], [6, 'A wooden tub by the window'], [8.8, 'The deck, before the mist lifts'], [11.6, 'The neighbours']];
+  const chap = $('#chap'), no = $('#chapNo'), tx = $('#chapTx'); let last = 0;
+  if (chap) film.addEventListener('timeupdate', () => {
+    let k = 0; CH.forEach((c, i) => { if (film.currentTime >= c[0]) k = i; });
+    if (k === last) return; last = k; chap.classList.add('swap');
+    setTimeout(() => { no.textContent = '0' + (k + 1); tx.textContent = CH[k][1]; chap.classList.remove('swap'); }, 350);
+  });
 }
 
 /* things to do: circle slider */

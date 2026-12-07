@@ -443,7 +443,7 @@ function vStay(){
     '</div>';
 }
 function vDuring(r){
-  return '<section class="hello"><img src="media/book-s.jpg" alt=""><div class="in"><div><p class="k">Day 2 of ' + S.nights + '</p><h1>Good morning, ' + esc(S.name.split(' ')[0]) + '</h1><p class="sub">You are in ' + r.room + '. The front desk is open from 7 am to 9 pm, and your boots go outside the door at night.</p></div></div></section>' +
+  return '<section class="hello"><img src="media/book-s.jpg" alt=""><div class="in"><div><p class="k">Day 2 of ' + S.nights + '</p><h1>Good morning, ' + esc(S.name.split(' ')[0]) + '</h1><p class="sub">You are in ' + r.room + '. Breathe out. Everything you need is here.</p></div></div></section>' +
     '<div class="grid">' +
     '<section class="c dark s5"><p class="k">Wi-Fi</p><div class="wifi"><div><b>GorillaRangers</b><span>Network</span></div><div><b>quiettrees</b><span>Password</span></div></div>' +
     '<p class="k" style="margin-top:26px">Today</p><ul class="day"><li><b>6:40</b><span>Sunrise over the forest</span></li>' + (S.trips.trek ? '<li><b>7:30</b><span>Gorilla trek briefing at Buhoma Gate</span></li>' : '<li><b>9:00</b><span>River trail, an easy hour on your own</span></li>') + '<li><b>18:50</b><span>Sunset from the deck</span></li><li><b>22:00</b><span>Quiet hours begin</span></li></ul></section>' +
@@ -453,7 +453,7 @@ function vDuring(r){
     '<section class="c sand s12"><div class="row" style="margin-top:0;justify-content:space-between"><div><h2>Check-out is ' + fmt(S.arrive + S.nights * 864e5) + ', by 10 am</h2><p style="margin-top:6px">Leave the key on the desk. Your final bill is under Payments.</p></div><div class="row" style="margin-top:0"><button class="btn ghost" type="button" data-cgo>Stay longer or leave earlier</button><button class="btn" type="button" data-tab="pay">See my bill</button></div></div></section></div>';
 }
 function vAfter(r, b){
-  return '<section class="hello"><img src="media/exp-morning-s.jpg" alt=""><div class="in"><div><p class="k">Thank you for staying</p><h1>Come back to Bwindi</h1><p class="sub">Thank you for staying. Come back in June or December, when the trails are drier.</p></div></div></section>' +
+  return '<section class="hello"><img src="media/exp-morning-s.jpg" alt=""><div class="in"><div><p class="k">Thank you for staying</p><h1>Come back to Bwindi</h1><p class="sub">We hope you left a little calmer than you came.</p></div></div></section>' +
     '<div class="grid">' +
     '<section class="c s7"><h2>How was your stay?</h2><div class="stars" role="radiogroup" aria-label="Rate your stay">' + [1,2,3,4,5].map(i => '<button type="button" role="radio" aria-checked="' + (S.rate === i) + '" aria-label="' + i + ' of 5" data-rate="' + i + '" class="' + (S.rate >= i ? 'on' : '') + '">' + ICON.leaf + '</button>').join('') + '</div>' +
     '<label style="margin-top:16px">A few words for the team, optional<textarea id="rev">' + esc(S.review) + '</textarea></label><div class="row"><button class="btn" type="button" id="sendRev"' + (S.rate ? '' : ' disabled') + '>Send</button></div></section>' +
