@@ -319,21 +319,21 @@ const TRIPS = [
   {id:'lakes', name:'Waterfall trail', img:'media/waterfall-s.jpg', text:'A half-day walk inside the park to three waterfalls.', price:90000}
 ];
 const ROSTER = [
-  ['Grace Akello','Organiser','Cottage 1','ok'],['Peter Okello','Added','Cottage 1','ok'],['Joan Namubiru','Added','Cottage 2','ok'],['Brian Ssali','Added','Cottage 2','ok'],
-  ['Esther Atim','Added','Cabin 3','ok'],['Ivan Mugisha','Added','Cabin 3','ok'],['Ruth Nakato','Added','Cabin 4','ok'],['Moses Kato','Added','Cabin 4','ok'],
-  ['Invite 9','Waiting','Cabin 5','wait'],['Invite 10','Waiting','Cabin 5','wait'],['Invite 11','Waiting','Cabin 6','wait'],['Invite 12','Waiting','Cabin 6','wait']
+  ['Grace Akello','Organiser','Triple 1','ok'],['Peter Okello','Added','Triple 1','ok'],['Joan Namubiru','Added','Triple 2','ok'],['Brian Ssali','Added','Triple 2','ok'],
+  ['Esther Atim','Added','Double 3','ok'],['Ivan Mugisha','Added','Double 3','ok'],['Ruth Nakato','Added','Double 4','ok'],['Moses Kato','Added','Double 4','ok'],
+  ['Invite 9','Waiting','Double 5','wait'],['Invite 10','Waiting','Double 5','wait'],['Invite 11','Waiting','Double 6','wait'],['Invite 12','Waiting','Double 6','wait']
 ];
 function fresh(){
   return {email:'grace.akello@example.com', signed:false, stage:'before', mode:'solo', tab:'stay', name:'Grace Akello', ref:'GR-7Q2KD', arrive:+day(21), nights:3,
     paid:[{what:'Deposit', how:'MTN MoMo', amt:135000, when:+day(-2)}], trips:{}, arrival:'3 pm', pickup:false, note:'', guests:[['Grace Akello','You'],['Daniel Akello','Added']],
-    roster:ROSTER.map(r => r.slice()), msgs:[{me:false, t:'Welcome, Grace. Your Forest Cabin is ready for you on ' + fmt(day(21)) + '. Message us here any time.', at:+day(-2)}], reqs:[], rate:0, review:'', saved:false};
+    roster:ROSTER.map(r => r.slice()), msgs:[{me:false, t:'Welcome, Grace. Your double room is ready for you on ' + fmt(day(21)) + '. Message us here any time.', at:+day(-2)}], reqs:[], rate:0, review:'', saved:false};
 }
 let S = store.get('fl-portal') || fresh();
 if (!S.email) S.email = 'grace.akello@example.com';
 const save = () => store.set('fl-portal', S);
 const R = () => S.mode === 'group'
-  ? {room:'2 Family Cottages and 4 Forest Cabins', guests:12, rate:2 * 780000 + 4 * 450000, img:'media/grp-retreat-s.jpg'}
-  : {room:'Forest Cabin', guests:2, rate:450000, img:'media/stay-cabin.jpg'};
+  ? {room:'2 triple rooms and 3 double rooms', guests:12, rate:(2 * 220 + 3 * 160) * 4200, img:'media/grp-retreat-s.jpg'}
+  : {room:'Double room', guests:2, rate:160 * 4200, img:'media/stay-cabin.jpg'};
 function bill(){
   const r = R(), stay = r.rate * S.nights;
   const trips = Object.entries(S.trips).filter(([, q]) => q > 0).map(([id, q]) => { const t = TRIPS.find(x => x.id === id); return [t.name + ' × ' + q, t.price * q]; });
@@ -470,8 +470,8 @@ function vGuests(){
       '<section class="c s7"><h2>Who is coming</h2><table class="roster"><thead><tr><th scope="col">Guest</th><th scope="col">Status</th><th scope="col">Room</th></tr></thead><tbody>' +
       S.roster.map(r => '<tr><td><span class="av" aria-hidden="true">' + (r[3] === 'ok' ? ini(r[0]) : '?') + '</span>' + esc(r[0]) + '</td><td><span class="pill ' + r[3] + '">' + r[1] + '</span></td><td>' + r[2] + '</td></tr>').join('') + '</tbody></table></section></div>';
   }
-  return '<div class="grid" style="margin-top:24px"><section class="c s7"><h2>Who is coming</h2><p class="k">Your Forest Cabin sleeps 2.</p><table class="roster"><thead><tr><th scope="col">Guest</th><th scope="col">Status</th><th scope="col">Room</th></tr></thead><tbody>' +
-    S.guests.map(g => '<tr><td><span class="av" aria-hidden="true">' + ini(g[0]) + '</span>' + esc(g[0]) + '</td><td><span class="pill ok">' + g[1] + '</span></td><td>Forest Cabin</td></tr>').join('') + '</tbody></table>' +
+  return '<div class="grid" style="margin-top:24px"><section class="c s7"><h2>Who is coming</h2><p class="k">Your double room sleeps 2.</p><table class="roster"><thead><tr><th scope="col">Guest</th><th scope="col">Status</th><th scope="col">Room</th></tr></thead><tbody>' +
+    S.guests.map(g => '<tr><td><span class="av" aria-hidden="true">' + ini(g[0]) + '</span>' + esc(g[0]) + '</td><td><span class="pill ok">' + g[1] + '</span></td><td>Double room</td></tr>').join('') + '</tbody></table>' +
     (S.guests.length < 2 ? '<form class="add" id="addG"><label>Name<input id="gN" autocomplete="off"></label><label>Mobile<input id="gP" type="tel" inputmode="tel"></label><span></span><button class="btn sm" type="submit">Add</button></form><p class="err" id="gE" role="alert"></p>' : '<p style="margin-top:16px" class="k">Everyone is added. Need a bigger room? Message us.</p>') + '</section>' +
     '<section class="c sand s5"><h2>Coming with a bigger group?</h2><p style="margin-top:8px">Hold all nine rooms with one booking and share one link with your guests.</p><div class="row"><button class="btn" type="button" data-mode="group">See the group view</button></div></section></div>';
 }
